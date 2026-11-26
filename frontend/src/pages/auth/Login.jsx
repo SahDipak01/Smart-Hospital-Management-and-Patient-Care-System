@@ -22,7 +22,7 @@ import {
 } from 'lucide-react';
 import { HospitalLogo, HospitalHeartIcon } from '../../components/common/HospitalLogo';
 
-// 4 Authorized Roles for Login & Live Demo
+// 4 Authorized Roles for Login
 const ROLES = [
   {
     id: 'admin',
