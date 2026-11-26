@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import {
   Mail,
@@ -106,9 +106,20 @@ const Login = () => {
 
   const { login } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
 
-  // Remember me logic
+  // URL query role preselection & Remember me logic
   useEffect(() => {
+    const roleParam = searchParams.get('role');
+    if (roleParam) {
+      const matched = ROLES.find((r) => r.id === roleParam);
+      if (matched) {
+        setSelectedRole(matched.id);
+        setEmail(matched.email);
+        return;
+      }
+    }
+
     const savedEmail = localStorage.getItem('hms_remembered_email');
     if (savedEmail) {
       setEmail(savedEmail);
@@ -117,7 +128,7 @@ const Login = () => {
       const matched = ROLES.find((r) => r.email === savedEmail);
       if (matched) setSelectedRole(matched.id);
     }
-  }, []);
+  }, [searchParams]);
 
   // When user switches role tab, update the email field to match that role's account
   const handleRoleChange = (roleId) => {
