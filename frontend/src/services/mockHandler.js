@@ -438,11 +438,22 @@ export const handleMockRequest = async (config) => {
   }
 
   if (cleanUrl.startsWith('/doctors/') && cleanUrl.endsWith('/slots') && method === 'get') {
+    const slotTimes = [
+      '09:00 - 09:20',
+      '09:20 - 09:40',
+      '09:40 - 10:00',
+      '10:00 - 10:20',
+      '10:20 - 10:40',
+      '10:40 - 11:00',
+      '11:00 - 11:20',
+      '11:20 - 11:40',
+      '11:40 - 12:00',
+    ];
     return {
       status: 200,
       data: {
         success: true,
-        slots: ['09:00 AM', '09:30 AM', '10:00 AM', '10:30 AM', '11:00 AM', '02:00 PM', '02:30 PM', '03:00 PM'],
+        slots: slotTimes.map((slot) => ({ slot, isAvailable: true })),
       },
     };
   }

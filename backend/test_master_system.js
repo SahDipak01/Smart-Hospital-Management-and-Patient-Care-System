@@ -210,13 +210,17 @@ const runMasterSuite = async () => {
     assert(cardio.doctorCount >= 1, 'Cardiology should have doctors assigned');
   });
 
+  let targetDateStr;
   await test('2.2 Generate Doctor Availability Slots on Consultation Date', async () => {
-    // Generate target future date
+    // Generate target future working date (skip Sunday when doctors are off)
     const targetDate = new Date();
     targetDate.setDate(targetDate.getDate() + 4);
-    const dateStr = targetDate.toISOString().split('T')[0];
+    if (targetDate.getDay() === 0) {
+      targetDate.setDate(targetDate.getDate() + 1);
+    }
+    targetDateStr = targetDate.toISOString().split('T')[0];
 
-    const res = await request('GET', `/doctors/${doctorProfileId}/slots?date=${dateStr}`);
+    const res = await request('GET', `/doctors/${doctorProfileId}/slots?date=${targetDateStr}`);
     assert(res.status === 200, `Expected 200, got ${res.status}`);
     assert(Array.isArray(res.data.slots), 'Slots must be an array');
     const avail = res.data.slots.find((s) => s.isAvailable);
@@ -263,9 +267,7 @@ const runMasterSuite = async () => {
   // --------------------------------------------------------------------------
   console.log('\n--- Phase 4: Appointment Scheduling & Conflict Engine ---');
 
-  const aptDate = new Date();
-  aptDate.setDate(aptDate.getDate() + 4);
-  const aptDateStr = aptDate.toISOString().split('T')[0];
+  const aptDateStr = targetDateStr;
 
   await test('4.1 Atomic Appointment Booking with Confirmation', async () => {
     const res = await request(

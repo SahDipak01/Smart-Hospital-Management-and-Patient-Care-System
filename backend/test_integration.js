@@ -104,6 +104,9 @@ const runAllTests = async () => {
 
   const targetAptDate = new Date();
   targetAptDate.setDate(targetAptDate.getDate() + 3); // 3 days from now
+  if (targetAptDate.getDay() === 0) {
+    targetAptDate.setDate(targetAptDate.getDate() + 1);
+  }
   const targetDateStr = targetAptDate.toISOString().split('T')[0];
 
   const slotsRes = await req({

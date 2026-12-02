@@ -103,7 +103,7 @@ const AppointmentsPage = () => {
         try {
           const res = await api.get(`/doctors/${bookingDoctor}/slots?date=${bookingDate}`);
           if (res.data.success) {
-            setAvailableSlots(res.data.slots);
+            setAvailableSlots(res.data.slots || []);
           }
         } catch (err) {
           console.error(err);

@@ -259,7 +259,8 @@ const getDoctorSlots = async (req, res, next) => {
       return res.status(404).json({ success: false, message: 'Doctor not found' });
     }
 
-    const targetDate = new Date(date);
+    const [y, m, d] = date.split('-').map(Number);
+    const targetDate = y && m && d ? new Date(y, m - 1, d) : new Date(date);
     const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     const targetDayName = dayNames[targetDate.getDay()];
 
@@ -270,6 +271,7 @@ const getDoctorSlots = async (req, res, next) => {
         success: true,
         date,
         day: targetDayName,
+        slots: [],
         availableSlots: [],
         message: `Dr. ${doctor.lastName} is not scheduled for consultations on ${targetDayName}s.`,
       });
